@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perpustakaan Universitas Sriwijaya</title>
+  <link rel="icon" href="/foto/LOGO UNSRI ICON.ico" type="image/x-icon">
+  <link rel="stylesheet" href="output.css">
+</head>
+<body>
+
+  <!--  NAVBAR  -->
+  <header class="sticky top-0 z-50 bg-white/95 border-b border-[#e2e8f0] backdrop-blur-sm">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-semibold text-[#1e3a8a] tracking-tight">
+        <span class="text-[#eab308] text-2xl leading-none"><img src="/foto/LOGO UNSRI.png" alt="Logo UNSRI" width="34px" height="34px" /></span>
+        Universitas Sriwijaya
+      </a>
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex items-center gap-1 list-none">
+        <li><a href="index.html" class="px-4 py-2 text-sm font-semibold text-[#1e3a8a] bg-[#fefce8] rounded-md">Beranda</a></li>
+        <li><a href="katalog.html" class="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors duration-150">Katalog</a></li>
+        <li><a href="peminjaman.html" class="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors duration-150">Peminjaman</a></li>
+        <li><a href="tentang.html" class="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors duration-150">Tentang</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="peminjaman.html" class="px-4 py-2 text-sm font-semibold bg-[#1e3a8a] text-white rounded-md hover:bg-[#172554] border border-[#eab308]/40 transition-colors duration-150">
+          Pinjam Buku
+        </a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden flex items-center justify-center w-10 h-10 rounded-md text-[#1e3a8a] hover:bg-[#f1f5f9] transition-colors">
+        <svg class="text-[#1e3a8a] stroke-current stroke-2 h-8 w-8 rounded-lg" viewBox="0 0 65 65">
+          <path d="M8.125 32.5h48.75M8.125 16.25h48.75m-48.75 32.5h48.75"/>
+        </svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#e2e8f0] bg-white">
+      <ul class="max-w-6xl mx-auto px-6 py-3 flex flex-col gap-1 list-none">
+        <li><a href="index.html" class="block px-3 py-2 text-sm font-semibold text-[#1e3a8a] bg-[#fefce8] rounded-md">Beranda</a></li>
+        <li><a href="katalog.html" class="block px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors">Katalog</a></li>
+        <li><a href="peminjaman.html" class="block px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors">Peminjaman</a></li>
+        <li><a href="tentang.html" class="block px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors">Tentang</a></li>
+        <li class="pt-2 border-t border-[#e2e8f0]">
+          <a href="peminjaman.html" class="block px-3 py-2 text-sm font-semibold bg-[#1e3a8a] text-white rounded-md hover:bg-[#172554] text-center transition-colors">Pinjam Buku</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!--  HERO  -->
+    <section class="relative pt-20 pb-16 px-6 overflow-hidden border-b-4 border-[#eab308] bg-[url(/foto/perpusDepan.jpeg)] bg-cover bg-center
+                    before:absolute before:inset-0 before:bg-[#1e3a8a]/90 before:content-['']">
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="max-w-2xl">
+          <p class="text-[#fef08a] text-sm font-semibold tracking-wide uppercase mb-4">Perpustakaan Universitas Sriwijaya</p>
+          <h1 id="hero-heading" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight mb-6">
+            Selamat Datang di<br>Perpustakaan<br>Universitas Sriwijaya.
+          </h1>
+          <p class="text-[#dbeafe] text-lg leading-relaxed mb-10 max-w-xl">
+            Koleksi ribuan judul dari berbagai genre. Pinjam buku fisik langsung dari perpustakaan kami.
+          </p>
+          <!-- Search bar -->
+          <form class="flex gap-2 max-w-lg" action="katalog.html" method="GET">
+            <label for="hero-search" class="sr-only">Cari judul, penulis, atau genre</label>
+            <input
+              id="hero-search"
+              name="q"
+              type="search"
+              placeholder="Cari judul, penulis, atau genre..."
+              class="flex-1 h-12 px-4 bg-white border border-[#eab308]/50 text-[#0f172a] placeholder-[#475569] rounded-md text-sm focus:border-[#fef08a] focus:outline-none focus:ring-2 focus:ring-[#fef08a]/40 transition-colors"
+            >
+            <button type="submit" class="h-12 px-4 bg-[#facc15] text-[#1e3a8a] font-bold text-sm rounded-md hover:bg-[#fde047] transition-colors duration-150 whitespace-nowrap">
+              <svg class="text-[#1e3a8a] stroke-current h-10 w-10" fill="none" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 512 512">
+                <path d="M256 80a176 176 0 1 0 176 176A176 176 0 0 0 256 80Z"/>
+                <path d="M232 160a72 72 0 1 0 72 72 72 72 0 0 0-72-72Z"/>
+                <path d="M283.64 283.64 336 336"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!--  KATEGORI  -->
+    <section class="bg-[#f8fafc] pt-14 pb-6 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 id="cat-heading" class="font-serif text-2xl font-semibold text-[#1e3a8a]">Telusuri Kategori</h2>
+        </div>
+        <!-- Kategori carousel-->
+        <div class="flex gap-4 overflow-x-auto scrollbar-none pb-2 -mx-1 px-1">
+          <a href="katalog.html?genre=fiksi" class="cat-w shrink-0 group relative flex flex-col justify-end min-h-[168px] rounded-md overflow-hidden border border-[#e2e8f0] hover:border-[#eab308] bg-white bg-cover bg-center transition-colors duration-150 min-w-[160px]">
+            <img src="/foto/bg kategori fiksi.png" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a8a] via-[#1e3a8a]/75 to-[#1e3a8a]/15 group-hover:from-[#172554] transition-colors duration-150"></div>
+            <div class="relative p-4">
+              <span class="block text-white font-semibold text-sm">Fiksi</span>
+            </div>
+          </a>
+          <a href="katalog.html?genre=memasak" class="cat-w shrink-0 group relative flex flex-col justify-end min-h-[168px] rounded-md overflow-hidden border border-[#e2e8f0] hover:border-[#eab308] bg-white bg-cover bg-center transition-colors duration-150 min-w-[160px]">
+            <img src="/foto/bg kategori makanan.png" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a8a] via-[#1e3a8a]/75 to-[#1e3a8a]/15 group-hover:from-[#172554] transition-colors duration-150"></div>
+            <div class="relative p-4">
+              <span class="block text-white font-semibold text-sm">Memasak</span>
+            </div>
+          </a>
+          <a href="katalog.html?genre=ilmu-alam" class="cat-w shrink-0 group relative flex flex-col justify-end min-h-[168px] rounded-md overflow-hidden border border-[#e2e8f0] hover:border-[#eab308] bg-white bg-cover bg-center transition-colors duration-150 min-w-[160px]">
+            <img src="/foto/bg kategori ilmu alam.png" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a8a] via-[#1e3a8a]/75 to-[#1e3a8a]/15 group-hover:from-[#172554] transition-colors duration-150"></div>
+            <div class="relative p-4">
+              <span class="block text-white font-semibold text-sm">Ilmu Alam</span>
+            </div>
+          </a>
+          <a href="katalog.html?genre=sejarah" class="cat-w shrink-0 group relative flex flex-col justify-end min-h-[168px] rounded-md overflow-hidden border border-[#e2e8f0] hover:border-[#eab308] bg-white bg-cover bg-center transition-colors duration-150 min-w-[160px]">
+            <img src="/foto/bg kategori sejarah.png" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a8a] via-[#1e3a8a]/75 to-[#1e3a8a]/15 group-hover:from-[#172554] transition-colors duration-150"></div>
+            <div class="relative p-4">
+              <span class="block text-white font-semibold text-sm">Sejarah</span>
+            </div>
+          </a>
+          <a href="katalog.html?genre=teknologi" class="cat-w shrink-0 group relative flex flex-col justify-end min-h-[168px] rounded-md overflow-hidden border border-[#e2e8f0] hover:border-[#eab308] bg-white bg-cover bg-center transition-colors duration-150 min-w-[160px]">
+            <img src="/foto/bg kategori komputer.png" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a8a] via-[#1e3a8a]/75 to-[#1e3a8a]/15 group-hover:from-[#172554] transition-colors duration-150"></div>
+            <div class="relative p-4">
+              <span class="block text-white font-semibold text-sm">Teknologi</span>
+            </div>
+          </a>
+          <a href="katalog.html?genre=ilmu-sosial" class="cat-w shrink-0 group relative flex flex-col justify-end min-h-[168px] rounded-md overflow-hidden border border-[#e2e8f0] hover:border-[#eab308] bg-white bg-cover bg-center transition-colors duration-150 min-w-[160px]">
+            <img src="/foto/bg kategori ilmu sosial.png" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1e3a8a] via-[#1e3a8a]/75 to-[#1e3a8a]/15 group-hover:from-[#172554] transition-colors duration-150"></div>
+            <div class="relative p-4">
+              <span class="block text-white font-semibold text-sm">Ilmu Sosial</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!--  BUKU FIKSI  -->
+    <section class="bg-[#f8fafc] pt-10 pb-6 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 id="fiksi-heading" class="font-serif text-2xl font-semibold text-[#1e3a8a]">Fiksi Pilihan</h2>
+          <a href="katalog.html?genre=fiksi" class="text-sm text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-4">Lihat semua</a>
+        </div>
+        <div class="flex gap-4 overflow-x-auto scrollbar-none pb-2 -mx-1 px-1">
+
+          <!-- Book card: Fiksi 1 -->
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=1" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9780063432581.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">A Thief to Die For</p>
+              <p class="text-[#475569] text-xs">Poett, Melissa</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <!-- Book card: Fiksi 2 -->
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=2" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9780399501487.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Lord of the Flies</p>
+              <p class="text-[#475569] text-xs">Golding, William , Lowry, Lois , Buehler, Jennifer</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <!-- Book card: Fiksi 3 -->
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=3" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9780593098233.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Dune Messiah</p>
+              <p class="text-[#475569] text-xs">Herbert, Frank</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#fef3c7] text-[#78350f] rounded">Dipinjam</span>
+          </article>
+
+          <!-- Book card: Fiksi 4 -->
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=4" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9798217027668.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">The Gods Will Sing Our Song</p>
+              <p class="text-[#475569] text-xs">Krause, Autumn</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <!-- Book card: Fiksi 5 -->
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=5" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9780593135228.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Project Hail Mary</p>
+              <p class="text-[#475569] text-xs">Weir, Andy</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <!-- Book card: Fiksi 6 -->
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=6" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9781451673265.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Fahrenheit 451 - Reissue</p>
+              <p class="text-[#475569] text-xs">Bradbury, Ray</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!--  BUKU NON-FIKSI  -->
+    <section class="bg-[#f8fafc] pt-10 pb-16 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 id="nonfiksi-heading" class="font-serif text-2xl font-semibold text-[#1e3a8a]">Non-Fiksi Terpopuler</h2>
+          <a href="katalog.html?genre=nonfiksi" class="text-sm text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-4">Lihat semua</a>
+        </div>
+        <div class="flex gap-4 overflow-x-auto scrollbar-none pb-2 -mx-1 px-1">
+
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=11" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9798341669543.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Java in a Nutshell: A Desktop Quick Reference</p>
+              <p class="text-[#475569] text-xs">Evans, Benjamin J. , Clark, Jason R. , Flanagan, David </p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=12" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9780857197689.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness</p>
+              <p class="text-[#475569] text-xs">Housel, Morgan</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#fef3c7] text-[#78350f] rounded">Dipinjam</span>
+          </article>
+
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=13" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9798895150962.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">How to Thrive at College: A Guide to the Ups and Downs of Mental Health on Campus </p>
+              <p class="text-[#475569] text-xs">Ross, Mathilde</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=14" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9780316581585.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Big Math: The Hidden Codes That Run Our World </p>
+              <p class="text-[#475569] text-xs">Strogatz, Steven , Townsend, Alex </p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=15" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9798898432270.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Microsoft Office 365 For Beginners: [9 in 1] The All-in-One Guide to Become a Pro in No Time</p>
+              <p class="text-[#475569] text-xs">Stephens, Adam</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+          </article>
+
+          <article class="card-w shrink-0 min-w-35">
+            <a href="katalog.html?id=16" class="block group">
+              <div class="aspect-[2/3] bg-[url(/foto/buku/9781541605954.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+              </div>
+              <p class="text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">How to Win: A Mathematical Approach to Games and Puzzles </p>
+              <p class="text-[#475569] text-xs">Benjamin, Arthur</p>
+            </a>
+            <span class="inline-block mt-2 px-2 py-0.5 text-xs font-medium bg-[#fef3c7] text-[#78350f] rounded">Dipinjam</span>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!--  INFO STRIP  -->
+    <section class="bg-[#f1f5f9] border-y border-[#e2e8f0] py-10 px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+        <div>
+          <p class="text-[#a16207] font-semibold text-sm mb-1">Jam Buka</p>
+          <p class="text-[#1e3a8a] font-semibold">Senin - Jumat</p>
+          <p class="text-[#475569] text-sm">08.00 - 21.00 WIB</p>
+        </div>
+        <div>
+          <p class="text-[#a16207] font-semibold text-sm mb-1">Lokasi</p>
+          <a href="https://maps.app.goo.gl/EgjEGvQz2pvZi1K56" target="_blank" class="hover:underline">
+          <p class="text-[#1e3a8a] font-semibold">Kampus UNSRI Indralaya</p>
+          </a>
+          <p class="text-[#475569] text-sm">Gedung Perpustakaan, Lantai dua</p>
+        </div>
+        <div>
+          <p class="text-[#a16207] font-semibold text-sm mb-1">Durasi Pinjam</p>
+          <p class="text-[#1e3a8a] font-semibold">Maks. 14 hari</p>
+          <p class="text-[#475569] text-sm">Dapat diperpanjang 1 kali</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!--  FOOTER  -->
+  <footer class="bg-[#1e3a8a] text-white py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-lg font-semibold text-[#fef08a] mb-1">Perpustakaan Universitas Sriwijaya</p>
+        <p class="text-[#dbeafe] text-sm">Perpustakaan kampus untuk semua pembaca.</p>
+      </div>
+      <nav>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 list-none">
+          <li><a href="index.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Beranda</a></li>
+          <li><a href="katalog.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Katalog</a></li>
+          <li><a href="peminjaman.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Peminjaman</a></li>
+          <li><a href="tentang.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/15">
+      <p class="text-[#dbeafe] text-xs">Perpustakaan Universitas Sriwijaya. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>

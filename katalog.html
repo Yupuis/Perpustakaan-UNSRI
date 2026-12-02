@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Buku - Perpustakaan UNSRI</title>
+  <link rel="stylesheet" href="output.css">
+  <link rel="icon" href="/foto/LOGO UNSRI ICON.ico" type="image/x-icon">
+</head>
+<body>
+
+  <!--  NAVBAR  -->
+  <header class="sticky top-0 z-50 bg-white/95 border-b border-[#e2e8f0] backdrop-blur-sm">
+    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-semibold text-[#1e3a8a] tracking-tight">
+        <span class="text-[#eab308] text-2xl leading-none"><img src="/foto/LOGO UNSRI.png" alt="Logo UNSRI" width="34px" height="34px" /></span>
+        Universitas Sriwijaya
+      </a>
+      <ul class="hidden md:flex items-center gap-1 list-none">
+        <li><a href="index.html" class="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors duration-150">Beranda</a></li>
+        <li><a href="katalog.html" class="px-4 py-2 text-sm font-semibold text-[#1e3a8a] bg-[#fefce8] rounded-md">Katalog</a></li>
+        <li><a href="peminjaman.html" class="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors duration-150">Peminjaman</a></li>
+        <li><a href="tentang.html" class="px-4 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors duration-150">Tentang</a></li>
+      </ul>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="peminjaman.html" class="px-4 py-2 text-sm font-semibold bg-[#1e3a8a] text-white rounded-md hover:bg-[#172554] border border-[#eab308]/40 transition-colors duration-150">Pinjam Buku</a>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="md:hidden flex items-center justify-center w-10 h-10 rounded-md text-[#1e3a8a] hover:bg-[#f1f5f9] transition-colors">
+        <svg class="text-[#1e3a8a] stroke-current stroke-2 h-8 w-8 rounded-lg" viewBox="0 0 65 65">
+          <path d="M8.125 32.5h48.75M8.125 16.25h48.75m-48.75 32.5h48.75"/>
+        </svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#e2e8f0] bg-white">
+      <ul class="max-w-6xl mx-auto px-6 py-3 flex flex-col gap-1 list-none">
+        <li><a href="index.html" class="block px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors">Beranda</a></li>
+        <li><a href="katalog.html" class="block px-3 py-2 text-sm font-semibold text-[#1e3a8a] bg-[#fefce8] rounded-md">Katalog</a></li>
+        <li><a href="peminjaman.html" class="block px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors">Peminjaman</a></li>
+        <li><a href="tentang.html" class="block px-3 py-2 text-sm font-medium text-[#475569] hover:text-[#1e3a8a] hover:bg-[#f1f5f9] rounded-md transition-colors">Tentang</a></li>
+        <li class="pt-2 border-t border-[#e2e8f0]">
+          <a href="peminjaman.html" class="block px-3 py-2 text-sm font-semibold bg-[#1e3a8a] text-white rounded-md hover:bg-[#172554] text-center transition-colors">Pinjam Buku</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Page header -->
+    <div class="bg-[#1e3a8a] border-b-4 border-[#eab308] px-6 py-10">
+      <div class="max-w-6xl mx-auto">
+        <h1 class="font-serif text-3xl font-semibold text-white mb-2">Katalog Buku</h1>
+        <p class="text-[#dbeafe]">Temukan dan pinjam buku dari koleksi perpustakaan kami.</p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-8">
+
+      <!--  SIDEBAR FILTER  -->
+      <aside class="w-full md:w-56 flex-shrink-0">
+        <!-- Mobile filter toggle -->
+        <button id="filter-toggle" type="button" class="md:hidden w-full flex items-center justify-between px-4 py-2.5 bg-white border border-[#e2e8f0] rounded-md text-sm font-semibold text-[#1e3a8a] mb-4">
+          <span>Filter Genre</span>
+          <svg id="filter-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="transition-transform duration-150">
+            <path d="M8 10.5 L3 5.5 L4.4 4.1 L8 7.7 L11.6 4.1 L13 5.5 Z"/>
+          </svg>
+        </button>
+
+        <div id="filter-panel" class="hidden md:block bg-white border border-[#e2e8f0] rounded-md p-5">
+          <p class="text-[#1e3a8a] font-semibold text-sm mb-4">Genre</p>
+          <fieldset>
+            <legend class="sr-only">Filter berdasarkan genre</legend>
+            <ul class="flex flex-col gap-3 list-none">
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="semua" class="w-4 h-4 accent-[#1e3a8a] rounded" checked>
+                  Semua Genre
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="fiksi" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                  Fiksi
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="memasak" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                  Memasak
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="ilmu-alam" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                  Ilmu Alam
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="sejarah" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                  Sejarah
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="teknologi" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                  Teknologi
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                  <input type="checkbox" name="genre" value="ilmu-sosial" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                  Ilmu Sosial
+                </label>
+              </li>
+            </ul>
+          </fieldset>
+
+          <div class="mt-6 pt-5 border-t border-[#e2e8f0]">
+            <p class="text-[#1e3a8a] font-semibold text-sm mb-4">Ketersediaan</p>
+            <fieldset>
+              <legend class="sr-only">Filter berdasarkan ketersediaan</legend>
+              <ul class="flex flex-col gap-3 list-none">
+                <li>
+                  <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                    <input type="checkbox" name="status" value="tersedia" class="w-4 h-4 accent-[#1e3a8a] rounded" checked>
+                    Tersedia
+                  </label>
+                </li>
+                <li>
+                  <label class="flex items-center gap-2.5 text-sm text-[#475569] hover:text-[#1e3a8a] transition-colors">
+                    <input type="checkbox" name="status" value="dipinjam" class="w-4 h-4 accent-[#1e3a8a] rounded">
+                    Sedang Dipinjam
+                  </label>
+                </li>
+              </ul>
+            </fieldset>
+          </div>
+
+          <button type="button" id="apply-filter" class="mt-6 w-full h-9 bg-[#1e3a8a] text-white text-sm font-semibold rounded-md hover:bg-[#172554] transition-colors duration-150">
+            Terapkan Filter
+          </button>
+          <button type="button" id="reset-filter" class="mt-2 w-full h-9 bg-transparent text-[#475569] text-sm font-medium rounded-md hover:text-[#1e3a8a] hover:bg-[#f1f5f9] transition-colors duration-150">
+            Reset
+          </button>
+        </div>
+      </aside>
+
+      <!--  BOOK GRID  -->
+      <div class="flex-1 min-w-0">
+        <!-- Search + sort bar -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <form class="flex-1" onsubmit="return false;">
+            <label for="catalog-search" class="sr-only">Cari judul atau penulis</label>
+            <input
+              id="catalog-search"
+              type="search"
+              name="q"
+              placeholder="Cari judul atau penulis..."
+              class="w-full h-10 px-4 bg-white border border-[#e2e8f0] text-[#0f172a] placeholder-[#475569] rounded-md text-sm focus:border-[#eab308] focus:outline-none focus:ring-2 focus:ring-[#eab308]/30 transition-colors"
+            >
+          </form>
+          <div>
+            <label for="sort-select" class="sr-only">Urutkan buku</label>
+            <select id="sort-select" class="h-10 px-3 bg-white border border-[#e2e8f0] text-[#0f172a] rounded-md text-sm focus:border-[#eab308] focus:outline-none focus:ring-2 focus:ring-[#eab308]/30 transition-colors">
+              <option value="default">Urutan Default</option>
+              <option value="az">Judul A-Z</option>
+              <option value="za">Judul Z-A</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Result count -->
+        <p class="text-[#475569] text-sm mb-5" id="result-count">Menampilkan <strong class="text-[#1e3a8a]">17</strong> buku</p>
+
+        <!-- Book grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" id="book-grid">
+
+          <!-- === FIKSI === -->
+          <article class="group" data-genre="fiksi" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780063432581.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">A Thief to Die For</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Poett, Melissa</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="fiksi" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780399501487.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Lord of the Flies</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Golding, William , Lowry, Lois , Buehler, Jennifer</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="fiksi" data-status="dipinjam">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780593098233.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Dune Messiah</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Herbert, Frank</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#fef3c7] text-[#78350f] rounded">Dipinjam</span>
+              <span class="text-xs text-[#475569]">Tidak tersedia</span>
+            </div>
+          </article>
+
+          <article class="group" data-genre="fiksi" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9798217027668.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">The Gods Will Sing Our Song</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Krause, Autumn</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="fiksi" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780593135228.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Project Hail Mary</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Weir, Andy</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="fiksi" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9781451673265.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Fahrenheit 451 - Reissue</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Bradbury, Ray</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <!-- === ILMU ALAM === -->
+          <article class="group" data-genre="ilmu-alam" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780593799635.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Our Wild Familiars: How Animals Are Adapting to Cities and Reshaping the Natural World</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Werb, Dan</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="ilmu-alam" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9781503380868.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Solar Arc Directions</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Clifford, Frank C.</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <!-- === SEJARAH === -->
+          <article class="group" data-genre="sejarah" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780393320275.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Embracing Defeat: Japan in the Wake of World War II</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Dower, John W.</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <!--=== MEMASAK ===-->
+          <article class="group" data-genre="memasak" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780593968710.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Meals You Can't Mess Up: 100+ Actually Easy Recipes for Big Flavor with Little Effort</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Spence, Shay , Drummond, Ree</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <!-- === TEKNOLOGI === -->
+          <article class="group" data-genre="teknologi" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9781394449187.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Coding All-In-One for Dummies - Edition #3</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Minnick, Chris</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="teknologi" data-status="dipinjam">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9798898432270.jpg)] bg-cover bg-center bg-[#1d4ed8] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Microsoft Office 365 For Beginners: [9 in 1] The All-in-One Guide to Become a Pro in No Time</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Stephens, Adam</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#fef3c7] text-[#78350f] rounded">Dipinjam</span>
+              <span class="text-xs text-[#475569]">Tidak tersedia</span>
+            </div>
+          </article>
+
+          <!-- === ILMU SOSIAL === -->
+          <article class="group" data-genre="ilmu-sosial" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9780593655030.jpg)] bg-cover bg-center bg-[#1e3a8a] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">The Anxious Generation: How the Great Rewiring of Childhood Is Causing an Epidemic of Mental Illness</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">Haidt, Jonathan</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+          <article class="group" data-genre="ilmu-sosial" data-status="tersedia">
+            <div class="aspect-[2/3] bg-[url(/foto/buku/9781647432225.jpg)] bg-cover bg-center bg-[#172554] rounded-md mb-3 flex items-end p-3.5 relative overflow-hidden border border-[#eab308]/40 group-hover:border-[#eab308] transition-colors duration-150">
+            </div>
+            <p class="book-title text-[#0f172a] text-xs font-semibold leading-tight line-clamp-2 mb-0.5">Read People Like a Book: How to Analyze, Understand, and Predict People's Emotions, Thoughts, Intentions, and Behaviors</p>
+            <p class="book-author text-[#475569] text-xs mb-1.5">King, Patrick</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 text-xs font-medium bg-[#dbeafe] text-[#1e40af] rounded">Tersedia</span>
+              <a href="peminjaman.html" class="text-xs text-[#1e3a8a] font-semibold hover:text-[#eab308] underline underline-offset-2">Pinjam</a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty state (hidden when results exist) -->
+        <div id="empty-state" class="hidden py-20 text-center">
+          <p class="text-[#1e3a8a] font-semibold text-lg mb-2">Tidak ada buku ditemukan</p>
+          <p class="text-[#475569] text-sm mb-6">Coba ubah kata kunci pencarian atau pilih genre lain.</p>
+          <button type="button" id="clear-search" class="px-4 py-2 text-sm font-semibold bg-[#1e3a8a] text-white rounded-md hover:bg-[#172554] transition-colors duration-150">Tampilkan semua buku</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!--  FOOTER  -->
+  <footer class="bg-[#1e3a8a] text-white py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-lg font-semibold text-[#fef08a] mb-1">Perpustakaan Universitas Sriwijaya</p>
+        <p class="text-[#dbeafe] text-sm">Perpustakaan kampus untuk semua pembaca.</p>
+      </div>
+      <nav>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 list-none">
+          <li><a href="index.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Beranda</a></li>
+          <li><a href="katalog.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Katalog</a></li>
+          <li><a href="peminjaman.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Peminjaman</a></li>
+          <li><a href="tentang.html" class="text-sm text-[#dbeafe] hover:text-[#fef08a] transition-colors">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/15">
+      <p class="text-[#dbeafe] text-xs">Perpustakaan Universitas Sriwijaya. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/katalog.js" defer></script>
+</body>
+</html>
